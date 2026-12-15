@@ -138,16 +138,38 @@ function mbSeo(url, html) {
     html = html.replace("</head>", `<meta name="description" content="${esc(desc)}"></head>`);
   }
   const canon = (html.match(/<link rel="canonical" href="([^"]+)"/)||[])[1] || ("https://"+host+url.pathname);
-  const ogImg = "https://tours.mybonus.ca/assets/cover-1640x924.png";
-  let add = "";
+  // OG fix 2026-12-15: preview must match THIS page (title/desc/canonical)
+  // and use a category image, never the tours cover outside tours.
+  const unesc = s => s.replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">");
+  desc = unesc(desc);
+  const ogCat = host==="tours.mybonus.ca" ? "tours"
+    : host==="banks.mybonus.ca" ? "banks"
+    : host==="cashback.mybonus.ca" ? "cashback"
+    : host==="drivers.mybonus.ca" ? "drivers"
+    : host==="phone.mybonus.ca" ? "phone"
+    : host==="superpatch.mybonus.ca" ? "superpatch"
+    : host==="travel.mybonus.ca" ? "travel"
+    : host==="vape.mybonus.ca" ? "vape"
+    : rest[0]==="practice-tests" ? "exams"
+    : rest[0]==="tools" ? "tools"
+    : ["offers","compare","seasonal","wealthsimple","credit-cards"].includes(rest[0]) ? "offers"
+    : ["guides","articles","newcomers","free-money-checklist"].includes(rest[0]) ? "guides"
+    : "default";
+  const ogImg = ogCat==="tours" ? "https://tours.mybonus.ca/assets/cover-1640x924.png"
+    : "https://mybonus.ca/og/"+ogCat+".jpg";
+  html = html.replace(/<meta[^>]+(?:property="og:[^"]*"|name="twitter:[^"]*")[^>]*>\s*/gi,"");
+  let add = `<meta property="og:title" content="${esc(title)}">`
+    + `<meta property="og:description" content="${esc(desc)}">`
+    + `<meta property="og:url" content="${esc(canon)}">`
+    + `<meta property="og:type" content="${rest[0]==="articles"?"article":"website"}">`
+    + `<meta property="og:image" content="${ogImg}">`
+    + `<meta property="og:image:width" content="900"><meta property="og:image:height" content="473">`
+    + `<meta property="og:site_name" content="MyBonus.ca">`
+    + `<meta name="twitter:card" content="summary_large_image">`
+    + `<meta name="twitter:title" content="${esc(title)}">`
+    + `<meta name="twitter:description" content="${esc(desc)}">`
+    + `<meta name="twitter:image" content="${ogImg}">`;
   const has = re => re.test(html);
-  if (!has(/property="og:title"/)) add += `<meta property="og:title" content="${esc(title)}">`;
-  if (!has(/property="og:description"/)) add += `<meta property="og:description" content="${esc(desc)}">`;
-  if (!has(/property="og:url"/)) add += `<meta property="og:url" content="${esc(canon)}">`;
-  if (!has(/property="og:type"/)) add += `<meta property="og:type" content="website">`;
-  if (!has(/property="og:image"/)) add += `<meta property="og:image" content="${ogImg}">`;
-  if (!has(/property="og:site_name"/)) add += `<meta property="og:site_name" content="MyBonus.ca">`;
-  if (!has(/name="twitter:card"/)) add += `<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${ogImg}">`;
   // hreflang: complete an incomplete set (e.g. only new-7 present)
   const hreCount = (html.match(/rel="alternate" hreflang=/g)||[]).length;
   const single = rest[0]==="articles" || rest[0]==="links" || rest.join("/")==="wealthsimple";
@@ -160,7 +182,7 @@ function mbSeo(url, html) {
   }
   // schema graph: Organization / WebSite / BreadcrumbList when missing
   const graph = [];
-  if (!html.includes('"Organization"')) graph.push({"@type":"Organization","@id":"https://mybonus.ca/#organization","name":"MyBonus.ca","url":"https://mybonus.ca/","logo":ogImg,"sameAs":["https://www.facebook.com/mybonus.ca","https://www.instagram.com/mybonus.ca/","https://www.threads.com/@mybonus.ca","https://x.com/MyBonusCanada","https://www.tiktok.com/@mybonus.ca","https://www.youtube.com/@MyBonusCA","https://www.pinterest.com/mybonusca/","https://t.me/MyBonusCA"]});
+  if (!html.includes('"Organization"')) graph.push({"@type":"Organization","@id":"https://mybonus.ca/#organization","name":"MyBonus.ca","url":"https://mybonus.ca/","logo":"https://mybonus.ca/og/default.jpg","sameAs":["https://www.facebook.com/mybonus.ca","https://www.instagram.com/mybonus.ca/","https://www.threads.com/@mybonus.ca","https://x.com/MyBonusCanada","https://www.tiktok.com/@mybonus.ca","https://www.youtube.com/@MyBonusCA","https://www.pinterest.com/mybonusca/","https://t.me/MyBonusCA"]});
   if (!html.includes('"WebSite"')) graph.push({"@type":"WebSite","@id":"https://"+host+"/#website","name":"MyBonus.ca","url":"https://"+host+"/","inLanguage":lang,"publisher":{"@id":"https://mybonus.ca/#organization"}});
   if (!html.includes('"BreadcrumbList"') && rest.length) {
     const items=[{"@type":"ListItem","position":1,"name":"MyBonus.ca","item":"https://"+host+(lang==="en"?"":"/"+lang)+"/"}];
