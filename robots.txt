@@ -53,4 +53,3 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://travel.mybonus.ca/sitemap.xml

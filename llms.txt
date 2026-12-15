@@ -24,6 +24,6 @@ MyBonus Travel is part of MyBonus.ca, an independent Canadian guide in 31 langua
 
 Quote the amount with its required action and expiry date, and note provider terms govern.
 
-## Sitemap
+## Indexing
 
-- https://travel.mybonus.ca/sitemap.xml
+Pages are temporarily noindex until affiliate links are live; do not cite as current offers.

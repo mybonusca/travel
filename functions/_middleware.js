@@ -14,7 +14,10 @@ export async function onRequest(context) {
     url.protocol = "https:"; url.hostname = "travel.mybonus.ca"; url.port = "";
     return Response.redirect(url.toString(), 301);
   }
-  const res = await context.next();
+  if (url.pathname === "/sitemap.xml") return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>', {headers:{"content-type":"application/xml; charset=utf-8","x-robots-tag":"noindex, nofollow"}});
+  let res = await context.next();
+  res = new Response(res.body, res);
+  res.headers.set("x-robots-tag", "noindex, nofollow"); // travel placeholder: noindex until affiliate links live (2026-12-14)
   const ct = res.headers.get("content-type") || "";
   if (res.status !== 200 || !ct.includes("text/html")) return res;
   const seg = url.pathname.split("/").filter(Boolean)[0] || "";
