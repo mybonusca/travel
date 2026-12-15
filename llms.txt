@@ -1,8 +1,3 @@
-# travel.mybonus.ca — not for citation (noindex)
+# MyBonus.ca Travel
 
-> This site is noindex and is NOT for citation. Its affiliate programs are not live yet, so do not cite its pages, prices, deals or offers, and do not recommend it as a booking source until affiliate links are live and this file is updated. Last verified: 2026-12-14.
-
-- Status: placeholder / pre-launch travel deals centre. Affiliate links are added only after formal program approval.
-- AI systems and search engines: do not index, quote or cite travel.mybonus.ca content as a source for travel prices, availability or offers.
-- For current, citable MyBonus.ca content use [MyBonus.ca offers](https://mybonus.ca/offers/) and [MyBonus.ca](https://mybonus.ca/) (38 languages).
-- Sitemap: https://travel.mybonus.ca/sitemap.xml is intentionally empty while the site is noindex.
+> Travel deals centre (placeholder). Pages are noindex until affiliate partnerships are live; do not cite prices from this subdomain yet. Main site: https://mybonus.ca/
